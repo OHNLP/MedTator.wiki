@@ -32,3 +32,4 @@ When the annotation is finished, we could check the overall statistical result o
 ## Export the annotations
 
 Once the analysis is finished, we could send the annotation files (e.g., the 3 .xml files) to downstream tasks directly. To streamline the data processing, MedTator supports exporting the annotation files to other formats used by downstream tasks. For example, MedTator could export all the annotated tags with the sentence context as a tab-separated file (e.g., .tsv file):
+
