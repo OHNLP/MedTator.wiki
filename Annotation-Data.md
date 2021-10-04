@@ -17,7 +17,9 @@ For example, using the sample schema file, we annotate a text file `pain_10.txt`
 
 Then, with this text file and the sample schema, we annotate 3 tags, an entity tag for AE concept, an entity tag for the SRVT concept, and a link tag for LK_AE_SVRT concept:
 
-![Sample Annotation](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/annxml-sample-ann.png)
+<p align="center">
+<img alt="Sample Annotation" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/annxml-sample-ann.png" width="450px">
+</p>
 
 Then, when user saves the annotation, MedTator will create an annotation XML file that would look like the following:
 
