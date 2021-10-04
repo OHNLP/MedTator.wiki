@@ -6,7 +6,7 @@ MedTator supports customized annotation schema for different tasks. Users could 
 
 The schema file is a plain text file with a `.dtd` extension, and it follows the basic specification for DTD declaration. We only implemented the necessary specifications required by defining our annotation task, so it doesn’t support full functionality of DTD declarations. The schema file could be created and edited in any text editor or code editor, such as Vim, GNU Emacs, Visual Studio Code, Sublime Text, or any other editor.
 
-Before annotation begins, you need to create a schema file for annotators. To demonstrate how to define an annotation schema file for MedTator, here we present a simple sample schema file for the COVID-19 vaccine adverse event annotation task. In addition, we also present more sample schema files in our repository. You can design you own schema file based on the existing files.
+Before annotation begins, you need to create a schema file for annotators. To demonstrate how to define an annotation schema file for MedTator, here we present a simple sample schema file for the COVID-19 vaccine adverse event annotation task. 
 
 ```
 <!ENTITY name "COVID_VAX_AE">
@@ -27,6 +27,16 @@ Before annotation begins, you need to create a schema file for annotators. To de
 <!ATTLIST LK_AE_SVRT comment CDATA "NA" >
 
 ```
+
+In addition, we also present more sample schema files in our repository. You can design you own schema file based on the existing files.
+
+To better faciliate schema design, we provide the following sample schemas for test. You can also use the schema sample as a start to customize your annotation task.
+
+* MINIMAL_TASK: a minimal annotation task for basic function demonstration. There is only one entity tag in this task.
+* COVID_VAX_AE: a small annotation task for entity and relation annotation, which is shown as above.
+
+Those sample schemas and annotated files are available in our MedTator repository in the sample/ folder.
+
 
 # Task Name
 
@@ -75,6 +85,79 @@ The concept attribute is defined with the `!ATTLIST` tag, followed by the concep
 
 ## Attribute types
 
+There are four types of attributes: ID, IDREF, CDATA, and value set.
+
+* `ID` type is used for the id attribute only. For each concept, there is one, and only one `ID` type attribute. Since MedTator will automatically assign an `id` attribute to a concept, you don't need to specify it. More details about `id` attribute will be discussed in the following section "id attribute".
+* `IDREF` type is used for link tag, it indicates an attribute is linked to another entity tag. This type is used in the `argN` attribute only. More details about `argN` attribute will be discussed in the following section "argN attribute".
+* `CDATA` type is used for text value, which indicate an attribute is just text content. You could put any text content in this type of attributes.
+* Value set type is used to specify a fixed list of values for an attribute. Users could select a value from the pre-defined list instead of input text manually. As shown in our sample schema, the values are defined in parentheses and delimited by | symbol. For example, in the certainty attribute for the `AE` concept, we defined a value set with three values, `( positive | negated | possible )`. And in the severity attribute of the `SRVT` concept, we defined four values, `( mild | moderate | severe | NA )`.
+
+## Special attribute
+
+### `id` attribute
+
+When annotating a document, an id is needed as an identifier for each tag. So MedTator will create an id when annotators create a tag. To make the id easy for users to understand and compatible with MAE, MedTator creates an id by combining the first letter of the concept name and an incremental integer number. 
+
+For example, when annotating the adverse event concept `AE`, the tags will have the ids `A1`, `A2`, `A3`, etc. When annotating the severity concept `SVRT`, the tags will have the ids `S1`, `S2`, `S3`, etc. When annotating the link entity `LK_AE_SVRT`, the tags will have the ids `L1`, `L2`, `L3`, etc. 
+
+You could also specify prefix to a concept by define the id attribute with prefix field. For example, you can use `AD` as the id prefix for the `AE` concept. 
+
+```
+<!ATTLIST AE id ID prefix="AD" #REQUIRED >
+```
+
+Then, when annotating the AE entities, the tags will have the ids `AE1`, `AE2`, `AE3`, etc.
+
+We highly recommend you choosing an easy-to-identify concept name, so that the annotated id would be easier to read when annotating. For most of time, you don't need to define the id attribute by yourself as shown in our sample, MedTator will automatically process the id prefix. Moreover, if there are multiple concepts with same prefix, MedTator will automatically find a suitable prefix for each concept.
+
+### `spans` attribute
+
+When annotating a document, a `spans` attribute will be created to indicate the tag's character offset indices, i.e., where the tag starts and where the tag ends in the document. For example, we annotate two tags in a short document "Mild arm soreness at injection":
+
+![spans attribute example](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-spans-attribute.png)
+
+As shown in the above figure, the index number is character-based which means any character, such as alphabet, comma, semi-comma, and quote, will all be counted. The `SRVT` tag "Mild" starts from index 0 and ends at 3, so the spans attribute is "0~3". The AE tag "arm soreness" starts from index 5 and ends at 16, so the spans attribute is "5~16".
+
+### `argN` attribute
+
+When annotating a link tag, the `argN` attribute will be created to indicate the entity tag related in this link. You could define as many `argN` attributes as needed in one link concept. As shown in the sample schema, we defined two `argN` attributes, namely `arg0` and `arg1`. 
+
+```
+<!ATTLIST LK_AE_SVRT arg0 IDREF prefix="link_AE" #IMPLIED>
+<!ATTLIST LK_AE_SVRT arg1 IDREF prefix="link_SVRT" #IMPLIED>
+```
+
+The `argN` attribute must be an `IDREF` type attribute. It would be clearer to specify the prefix for annotators to understand what kind of tag this attribute should link to. In our sample schema, the prefix of the `arg0` indicates this attribute is for an AE tag, and the arg1 is for a `SVRT` tag. Then, while annotating a document, the prefix will be used to generate the fields in the annotation XML file. More details will be discussed in the "Annotation data file" section.
+
+The prefix filed is optional, so you could also define these two attributes as follows:
+
+```
+<!ATTLIST LK_AE_SVRT arg0 IDREF #IMPLIED>
+<!ATTLIST LK_AE_SVRT arg1 IDREF #IMPLIED>
+```
+
+In addition, the `argN` attribute is also optional for a link concept. MedTator will create two `argN` attributes with prefix field from and to for a link concept without any `argN` attribute.
+
+Although MedTator has this ability, it’s recommended that defining the attributes clearly for the convenience of future update and maintenance.
+
+
+### Default attribute value
+
+While defining attributes, you could set default value for an attribute. The default value is placed in quotes at the end of an attribute. For example, in our sample schema, we set the default value "positive" for the `certainty` attribute, and "NA" for the `comment` attribute.
+
+```
+<!ATTLIST AE certainty ( positive | negated | possible ) #IMPLIED "positive" >
+<!ATTLIST AE comment CDATA "NA" >
+```
+
+For the default value for the value set (e.g., the certainty), it must be included in the value set. Otherwise, the value couldn’t be set correctly. We recommended that set a proper default value for most of attribute to save the annotation time, especially when you are sure about how the values are in your own annotation task.
+
+
+### Mandatory or optional
+
+The attribute value could be mandatory or optional by specifying the `#REQUIRED` or `#IMPLIED` in the attribute definition. If an attribute is set `#REQUIRED`, MedTator will show an asterisk and to indicate it is required.
+
+Although sometimes some attributes may be necessary, considering the actual situation of the data may not meet expectations, some flexibility should be considered when designing the schema.
 
 # References
 
