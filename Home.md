@@ -64,7 +64,7 @@ Then, GitHub will assign a customized domain name for this forked MedTator. Afte
 In addition to the above default configurations, you could also specify different branch or folder to server as MedTator homepage according to your own situation. More details about forking a repo on GitHub could be found at https://docs.github.com/en/get-started/quickstart/fork-a-repo and more details about the GitHub pages could be found at https://docs.github.com/articles/configuring-a-publishing-source-for-github-pages/ .
 
 
-# Comparison with others
+# Comparison with Other Tools
 
 Many tools have been developed for facilitating the annotation process. Although existing tools may provide powerful features to cover various needs of text annotation, they usually require users to install a runtime environment before annotatos could start annotation. For example, most web-based tools provide project and user management for better authentication and multi-project support, which may be helpful for large annotation teams to work collaboratively. Therefore, a central database, such as MySQL and MariaDB, needs to be installed to save information related to permissions and project settings. Other features usually also need some packages to be installed. As a result, users must solve the installation issues related before the annotators could run any tool for an annotation task.
 
