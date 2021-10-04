@@ -18,7 +18,9 @@ MedTator is implemented in pure frontend JavaScript with the annotation schema a
 
 Due to the complexity of the annotation tasks, we designed four tabs and each tab focuses on a certain task to avoid users’ recognition overload. Although the task for each tab is different, the functions and data structure used by each tab can be shared. Therefore, we leverage the features provided by the Vue.js and other packages to implement MedTator’s architecture and the core functions needed for annotation tasks.
 
-![System Architecture](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/home-sys-arch.png)
+<p align="center">
+<img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/home-sys-arch.png" width="90%">
+</p>
 
 As shown in the above figure, the architecture of MedTator includes four layers, namely user interface layer, core modules layer, data persistence layer, and open-source packages layer. 
 
