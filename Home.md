@@ -20,6 +20,32 @@ Due to the complexity of the annotation tasks, we designed four tabs and each ta
 
 ![System Architecture](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/home-sys-arch.png)
 
+As shown in the above figure, the architecture of MedTator includes four layers, namely user interface layer, core modules layer, data persistence layer, and open-source packages layer. 
+
+The user interface layer contains the four tabs for the core annotation tasks, which are built based on [Metro UI](https://metroui.org.ua/). It provides the similar experience of other well-known desktop applications. In the core module layer, we implement a Vue.js based core app controller to route the requests from users to the core functions, such as importing schema and annotation files and IAA calculation. As the intensive requirements of rendering tags and other visual effects, we implement some modules related to visualization. For example, when showing the relation tags, a polyline will be drawn on the editor in SVG (Scalable Vector Graphics) format to indicate the entities to be linked. To get the correct coordinates of the polyline in different display modes (i.e., document mode, and sentence mode), we developed modules to get the relative tag coordinates in the editor and map the coordinates to a SVG path in different coordinate system. The data persistence layer can handle the requests of reading and writing files in various formats.
+
+## Open-source Packages
+
+The functions and features of MedTator are based on many open-source packages, which are served from public free content delivery network (CDN) services. So that users won’t need to install any runtime environment on server or client to use it (i.e., no need to install Java, Python, R, or any other runtime). A list of used open-source packages and their details are shown as follows.
+
+
+
+| Package Name      | Version    | Description                                                  |
+| ----------------- | ---------- | ------------------------------------------------------------ |
+| **Metro UI 4**    | **4.3.2**  | Metro 4 is an open-source toolkit for developing  with HTML, CSS, and JS for quick prototyping responsive web pages. |
+| **jQuery**        | 3.4.1      | jQuery is a  fast, small, and feature-rich JavaScript library for HTML document traversal  and manipulation, event handling, Ajax, etc. |
+| **jQuery UI**     | 1.12.0 | jQuery UI is a curated set of user interface interactions,  effects, widgets, and themes built on top of the jQuery JavaScript Library. |
+| **Vue.js**        | 2.6.11     | Vue.js is an  open-source Model–View–ViewModel frontend JavaScript framework for building  user interfaces. |
+| **jszip**         | 3.2.0      | JSZip  is an efficient JavaScript library for creating, reading and editing .zip  files with simple API set. |
+| **dayjs**         | 1.8.36     | Day.js is a  minimalist JavaScript library that parses, validates, manipulates, and  displays dates and times. |
+| **CodeMirror**    | 5.62.0     | CodeMirror  is a versatile text editor implemented in JavaScript for editing code in web  browser. |
+| **PapaParse**     | 5.3.1      | Papa Parse is a  fast in-browser CSV (or delimited text) parser for JavaScript, which is  reliable according to EFC 4180. |
+| **Shepherd**      | 8.3.1      | Shepherd  is a JavaScript library for guiding users through the main features of a web  application. |
+| **winkNLP**       | 1.8.0      | winkNLP is a  JavaScript NLP library that supports stemmer, lexicon, tokenizer, lemmatizer,  etc. |
+| **Compromise**    | 13.11.4    | Compromise  is a JavaScript NLP library that supports sentence split, token  normalization, named-entity recognition, etc. |
+| **xml-formatter** | 2.4.0      | xml-formatter  is a JavaScript library for converting XML into human readable format while respecting  the xml:space attribute. |
+
+
 # Run Your Own Copy
 
 As MedTator is a serverless pure frontend web application, you could fork your own copy on GitHub and run it with your own domain name which is provided by GitHub. 
