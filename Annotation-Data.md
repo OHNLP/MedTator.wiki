@@ -13,6 +13,24 @@ The annotation XML file has a root element named as the annotation task name. Wi
 
 For example, using the sample schema file, we annotate a text file `pain_10.txt`, which looks like the following:
 
-```text
-A spontaneous report was received from a consumer concerning a 78 years old male patient, who received Moderna's COVID-19 vaccine (mRNA-1273) and experienced terrible pain on the left side of his upper body, it hurt so much, blood clot in his left and right lung and blood clots in right groin.
+    A spontaneous report was received from a consumer concerning a 78 years old male patient, who received Moderna's COVID-19 vaccine (mRNA-1273) and experienced terrible pain on the left side of his upper body, it hurt so much, blood clot in his left and right lung and blood clots in right groin.
+
+Then, with this text file and the sample schema, we annotate 3 tags, an entity tag for AE concept, an entity tag for the SRVT concept, and a link tag for LK_AE_SVRT concept:
+
+![Sample Annotation](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/annxml-sample-ann.png)
+
+Then, when user saves the annotation, MedTator will create an annotation XML file that would look like the following:
+
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<COVID_VAX_AE>
+<TEXT><![CDATA[A spontaneous report was received from a consumer concerning a 78 years old male patient, who received Moderna's COVID-19 vaccine (mRNA-1273) and experienced terrible pain on the left side of his upper body, it hurt so much, blood clot in his left and right lung and blood clots in right groin.]]></TEXT>
+<TAGS>
+<SVRT spans="158~166" text="terrible" id="S0" severity="NA" comment=""/>
+<AE spans="167~171" text="pain" id="A0" certainty="positive" comment=""/>
+<LK_AE_SVRT id="L0" link_AEID="A0" link_AEText="pain" link_SVRTID="S0" link_SVRTText="terrible" comment=""/>
+</TAGS>
+</COVID_VAX_AE>
 ```
+
+As shown in this sample, the content in the `.txt` file are saved in the `TEXT` element. The three tags we annotated are saved as three elements, `<AE>`, `<SRVT>`, and `<LK_AE_SVRT>`. The attributes of each concept are saved in the element field such as id, spans, text, and severity.
