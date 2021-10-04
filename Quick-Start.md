@@ -4,7 +4,7 @@ MedTator doesn’t require any server or client runtime environment to be instal
 
 You could use the public version MedTator to start annotation quickly by accessing this URL: https://ohnlp.github.io/MedTator/ .Then, the following interface would be displayed for you start. You could open your own schema file and text files for annotation.
 
-![The MedTator UI](/img/quickstart-init-ui.png)
+![The MedTator UI](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/quickstart-init-ui.png)
 
 If you don’t have schema or text file yet, you could also try our online sample by clicking the “Sample” button in the menu:
 
