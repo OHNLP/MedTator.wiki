@@ -5,10 +5,10 @@ The functionalities are introduced as follows:
 
 This tab allows the user to annotate texts according to pre-defined schema by coordinated four views, including: 
 
-1.	the file list view shows the summary of files and the annotation status of each file.
-2.	the tagging view shows the content of the selected file and the visualized entity tags, relation tags, and annotation hints in selected file.
-3.	the concept list view shows all entity and relation concepts in the schema and the count of each concept annotated in the selected file.
-4.	the tag list view shows the detailed information of the annotated tags, such as spans, text, and attributes.
+1.	A: the file list view shows the summary of files and the annotation status of each file.
+2.	B: the tagging view shows the content of the selected file and the visualized entity tags, relation tags, and annotation hints in selected file.
+3.	C: the concept list view shows all entity and relation concepts in the schema and the count of each concept annotated in the selected file.
+4.	D: the tag list view shows the detailed information of the annotated tags, such as spans, text, and attributes.
 
 ![4 views](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-4views.png)
 
