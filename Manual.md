@@ -1,1 +1,218 @@
-This document provides an introduction into MedTator's basic functionality
+At present, MedTator has four tabs to cover the core annotation steps, including document annotation, corpus statistics, annotation export and IAA calculation.
+The functionalities are introduced as follows:
+
+# Annotation Tab
+
+This tab allows the user to annotate texts according to pre-defined schema by coordinated four views, including: 
+
+1.	the file list view shows the summary of files and the annotation status of each file.
+2.	the tagging view shows the content of the selected file and the visualized entity tags, relation tags, and annotation hints in selected file.
+3.	the concept list view shows all entity and relation concepts in the schema and the count of each concept annotated in the selected file.
+4.	the tag list view shows the detailed information of the annotated tags, such as spans, text, and attributes.
+
+![4 views](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-4views.png)
+
+## Schema and annotation files import 
+
+MedTator supports two ways to import schema file and annotation files.
+
+The first one: drag and drop files from file explorer (e.g., Finder on MacOS) to the box.
+
+![import schema and annotation files by dragging and dropping](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-import-schema-drag-drop-files.png)
+
+And the second one: click on the schema box to open the file select dialog and upload file.
+
+![import schema and annotation files by dialog](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-import-schema-click.png)
+
+When the schema file is imported, the concept list view will show the concept names. And when the annotation files are imported, the file list view will show the file names and the total number of files.
+
+## Annotation file selection
+
+MedTator support multi-document annotation and the imported files are listed in the file list view. The number of imported files is displayed at the top the file list. To help users find the file to annotated easier, there is a filter box displayed at the top the file list, which support file name matching.
+
+<p align="center">
+  <img alt="the current working file and total number of files" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-file-number.png" width="250px">
+</p>
+
+## Entity annotation
+
+The entity tag can be annotated through the tagging view by three steps:
+
+1.	Highlighting the text to be tagged.
+2.	Right click in the tagging view (or tap with two fingers on trackpad in MacOS).
+3.	Click the entity name in the popup menu.
+
+![annotate tag by highlighting and clicking the popup menu](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-entity-annotation.png)
+
+In addition to the entity annotation by clicking, MedTator also supports shortcut keys for quick annotation. In the concept list view and the popup menu, there is a number or a letter on the left of each concept name, which is the shortcut key for that concept. For example, as shown in the following figure, the number key `1` is assigned to the `VAX` concept, `2` to the `PYREXIA`, `3` to `CHILL`, `4` to `COUGH`, etc.
+
+![Annotation shortcut keys](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-shortcut-keys.png)
+
+With the shortcut keys, the entity annotation could be done in just two steps:
+
+1.	Highlighting the text to be tagged.
+2.	Press the corresponding shortcut key.
+
+For example, when annotating a `headache` concept, you could first highlight the token “headache” in the tagging view, then press the shortcut key `w`. 
+
+## Relation annotation
+
+MedTator provides two methods to annotate a relation tag.
+
+### In tagging view
+
+The relation concept could be added by the following steps:
+
+1.	Click on the annotated tag, a popup menu will be displayed which contains available relation concepts. You could select the one which is needed.
+2.	A floating panel would be displayed based on the relation concept decided by the previous step, you could (1) click on the tag to be added and select the attribute from the popup menu. Or (2) use this floating panel to change other attributes and finish relation annotation.
+
+![add relation tag in tagging view in two ways](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-rel-tag-in-tagging-view.png)
+
+For example, as shown in the above figure, we have added two entity tags, i.e., a severity tag “mild” and an AE tag “pain”. First, you could click on the “pain” tag, a popup menu will be displayed, and you could click the “LK_AE_SVRT – link_AE” option in this menu to add “pain” tag as an attribute in a new `LK_AE_SVRT` relation tag. Secondly, you could click on the “mild” tag and select “LK_AE_SVRT – link_SVRT” attribute to finish the relation annotation. 
+
+Or you will find that a floating panel is display with all the attributes in the `LK_AE_SVRT` tag. You could select the `link_SVRT` attribute from the dropdown menu and click the “Done Linking” button to add a new relation tag.
+
+### In concept list
+
+In addition to the previous method, the relation concept could also be added by two steps:
+
+1.	Click the “+” button in the concept list.
+2.	Modify the entity link the tag list.
+
+![add relation tag in concept list](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-rel-tag-in-cpt-list.png)
+
+For example, as shown in the above figure, two entity tags have (i.e., an `AE` concept and a `SVRT` concept) have been annotated. To add a new relation tag, first click the “+” button of the `LK_AE_SVRT` concept in the concept list. Then, a new empty `LK_AE_SVRT` tag will be created and displayed in the tag list, you could modify the attributes and select the existing entities in the dropdown selections to complete the details.
+
+
+## Attribute modification
+
+The attributes of each tag can be modified in the tag list. 
+
+![attribute value modification](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-modify-attribute.png)
+
+For each type of attribute defined in the schema file, MedTator provides the following method to modify values:
+
+* The ID type attribute which is used in the relation tags is displayed as an dropdown box, whose values come from the annotated entity tags. The entity tag id, concept name, and extracted text will be displayed as the option for reference.
+* The CDATA type attribute is displayed as an input box, in which you could modify the text as needed.
+* The value set type attribute is displayed as a dropdown box, in which you could select pre-defined values.
+
+## Hint marks
+
+MedTator could show annotation hints based on the annotated tags. 
+
+![annotation hints](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-hint-marks.png)
+
+For example, when the “pain” is annotated as an `AE` tag. All the other “pain” appears in all documents which haven’t be annotated will be wrapped in a dotted box with a concept prefix “A”. And it’s the same for the annotated “mild” tag.
+
+## Document display mode
+
+MedTator supports two different display mode for showing the document in the tagging view.
+
+![display mode](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-display-mode.png)
+
+As shown in the above figure, you could select different display in the menu:
+
+1.	Document mode: In this mode, the content in the selected file will be displayed in its original format.
+2.	Sentence mode: MedTator splits the document into sentence by an open-source JavaScript library “compromise” and creates a mapping of the offsets of each sentence in the original document. The blank lines will be removed in this mode.
+
+While in the sentence mode, the annotations are still saved with their original spans. MedTator will calculate the offsets automatically when rendering the annotated tags and exporting the annotations.
+
+## Save annotations
+
+By using the HTML5 techniques, MedTator supports saving file to local disk with the [File System Access API](https://developer.mozilla.org/en-US/docs/Web/API/File_System_Access_API).
+
+<p align="center">
+  <img alt="two ways of saving annotation" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-save-ann.png" width="250px">
+</p>
+
+As shown in the above figure, MedTator provides two ways to save annotation file:
+
+* A: Save the current working file. By clicking the “Save” button, the current working file, which is the “doc2.txt.xml” will be saved. Moreover, by clicking the “Save as” button, MedTator will ask the user to save current file to a new copy instead of saving to current working file.
+* B: Save a specific file. By clicking the yellow disk icon that is on the left of a file name, the corresponding file will be saved. In the above figure, when clicking the yellow disk icon, the “doc1.txt.xml” will be saved. The current working file “doc2.txt.xml” will **NOT** be saved, because the clicked yellow disk button is linked to the “doc1.txt.xml”.
+
+
+
+# Statistics tab
+
+MedTator
+
+## Basic summary
+
+MedTator provides a basic summary on the annotations in the Annotation tab. For example, if we import the COVID_VAX_AE sample, the Annotation may look like the following:
+
+
+<p align="center">
+  <img alt="annotation tab with the COVID_VAX_AE sample data imported" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-stat-basic-sum.png" width="350px">
+</p>
+
+The left panel will show a basic summary, such as number of document and tags.
+
+
+## Annotated tag statistics
+
+In addition to the basic summary, the statistics tab will also show the detailed annotation tags in each entity concept with the source file location. For example, as shown in the figure, the “mild” SVRT tag is annotated twice in two files. One is in the doc1.txt.xml, the other one is in the doc2.txt.xml file.
+
+
+
+# Export tab
+
+MedTator could export the annotations to different format for downstream tasks. The detailed format may be changed in future. For example, by clicking the “Tag Text” button, MedTator will create a `.tsv` file which contains the concept name, annotated text, and the count:
+
+
+<p align="center">
+  <img alt="export as tag and text" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-export-text.png" width="350px">
+</p>
+
+By clicking the “Tag & Sentence” button, MedTator will create a .tsv file which contains more columns on the context information of each annotated tag.
+
+![export as tag with context sentence](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-export-text-sent.png)
+
+In addition to the text, MedTator could also export the annotations to .tsv file in IOB2/BIO format for name-entity recognition, to [MedTagger](https://github.com/OHNLP/MedTagger) ruleset package, or jsonl format for [spaCy](https://spacy.io/) ruleset. More formats will be added in future to support other downstream tasks.
+
+
+# IAA tab
+
+MedTator supports IAA calculation and adjudication of two annotators in this tab.
+
+Before start IAA calculation and adjudication, you need to load the schema file in the MedTator. Then, the documents need to be annotated by two annotators.
+
+
+<p align="center">
+  <img alt="export as tag and text" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-import.png" width="500px">
+</p>
+
+For example, in the COVID_VAX_AE sample dataset, we have three documents, namely doc1.txt, doc2.txt, and doc3.txt. Two annotators annotated separately and finally got two annotations on each document, A_doc1.txt.xml, A_doc2.txt.xml, and A_doc3.txt.xml are from annotator A, while B_doc1.txt.xml, B_doc2.txt.xml, and B_doc3.txt.xml are from annotator B. Then you could drag and drop the A_doc1.txt.xml, A_doc2.txt.xml, and A_doc3.txt.xml to the annotator A box, B_doc1.txt.xml, B_doc2.txt.xml, and B_doc3.txt.xml to the annotator B box. MedTator will read those files and show the number of tags and files in each box.
+
+
+## IAA calculation
+
+After import the annotations from two annotators, you could specify the overlap ratio which is the threshold to measure whether both annotators have an agreement on same text.
+
+![the overlap ratio for IAA calculation](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-overlap.png)
+
+By default, the overlap ratio is 50%, which means both annotators would have an agreement on an annotated text in the same concept if both of them annotated it and the overlap of the annotated tag is equal or greater than 50%. For example, as shown in the above figure, annotator A annotated an AE concept “left arm soreness”, while annotator B annotate the “arm soreness at elbow”. These two annotated tags are not exactly match each other, so it is needed to calculate how much the overlap is to decide whether two annotators have an agreement on the annotation. As we can see in the figure, the spans of the overlapped part is 5~16, which is 12 characters, and the whole annotation covers spans 0~25, which is 26 characters. So the overlap ratio of these two tags is 12 / 26 = 46.15%. As it is smaller than the defined threshold 50%, there is no agreement on this annotation. The results of all tags from both annotators will be used in the calculation of the file-level, concept-level, and overall IAA score.
+
+After setting the overlap ratio, you could click the “Calculate All” button to calculate the F-score from different levels.
+
+
+![calculate the IAA F-score](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-calc-button.png)
+
+Then MedTator will use the given overlap ratio to calculate the F-score, the result would look like the following according to the annotations:
+
+![IAA calculation result](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-result-list.png)
+
+The IAA result contains three panels, (A) summary showing the overall F1 and the concept level F1, (B) the file level result showing the detailed results of the selected concept level grouped by file, and (C) the document level result showing the detailed tags. All panels linked with each other, when clicking on the concept or the file item, other views will be updated accordingly. As show in the above figure, when selected the “OVERALL” F1 in the summary, the files will show the results of all tags. For the doc1.txt.xml, annotator A and B achieves a F1 result of 0.44. the label “AB: 2” indicates that both annotator A and B agree on the 2 annotations, “A+: 0” indicates that there is no annotation that only agreed by annotator A, and “B+: 5” indicates that there are 5 tags that are only annotated by annotator B.
+
+Then, the document level panel shows the detailed tags, order by the concept. In this panel, the results are displayed in three columns, the first column is the annotations from annotator A, the second column is the from annotator B, and the last column is for adjudication. In each column, the tags are displayed in dotted boxes with the attributes and context text. If a tag is agreed by both annotators, it will be displayed as a green dotted box in both first and second column. If a tag is only annotated by one annotator, it will be displayed as a red dotted box in one column. 
+
+## Adjudication
+
+The adjudication column in the document level will generate a default gold standard based on the annotations from both annotator A and B. You could accept or reject a tag by clicking the “Accept” or “Reject” button displayed on the top left of a tag box. When the adjudication on one document is finished, you could set a green checked mark on this document. This check mark is just for a visual reminder, and it won’t affect the annotations.
+
+![IAA calculation and adjudication](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-adjudication.png)
+
+You could download the adjudication results of all documents in a zip file by clicking the “Download All” button in the menu:
+
+![Adjudication result download](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-download.png.png)
+
+Then you could use the exported file as gold standard for downstream tasks.
