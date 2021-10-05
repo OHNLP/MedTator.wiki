@@ -167,7 +167,7 @@ MedTator could export the annotations to different format for downstream tasks. 
 
 
 <p align="center">
-  <img alt="export as tag and text" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-export-text.png" width="350px">
+  <img alt="export as tag and text" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-export-text.png" width="550px">
 </p>
 
 By clicking the “Tag & Sentence” button, MedTator will create a .tsv file which contains more columns on the context information of each annotated tag.
@@ -185,7 +185,7 @@ Before start IAA calculation and adjudication, you need to load the schema file 
 
 
 <p align="center">
-  <img alt="export as tag and text" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-import.png" width="500px">
+  <img alt="export as tag and text" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-import.png" width="550px">
 </p>
 
 For example, in the COVID_VAX_AE sample dataset, we have three documents, namely doc1.txt, doc2.txt, and doc3.txt. Two annotators annotated separately and finally got two annotations on each document, A_doc1.txt.xml, A_doc2.txt.xml, and A_doc3.txt.xml are from annotator A, while B_doc1.txt.xml, B_doc2.txt.xml, and B_doc3.txt.xml are from annotator B. Then you could drag and drop the A_doc1.txt.xml, A_doc2.txt.xml, and A_doc3.txt.xml to the annotator A box, B_doc1.txt.xml, B_doc2.txt.xml, and B_doc3.txt.xml to the annotator B box. MedTator will read those files and show the number of tags and files in each box.
@@ -220,6 +220,6 @@ The adjudication column in the document level will generate a default gold stand
 
 You could download the adjudication results of all documents in a zip file by clicking the “Download All” button in the menu:
 
-![Adjudication result download](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-download.png.png)
+![Adjudication result download](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-download.png)
 
 Then you could use the exported file as gold standard for downstream tasks.
