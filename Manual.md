@@ -18,7 +18,9 @@ MedTator supports two ways to import schema file and annotation files.
 
 The first one: drag and drop files from file explorer (e.g., Finder on MacOS) to the box.
 
-![import schema and annotation files by dragging and dropping](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-import-schema-drag-drop-files.png)
+<p align="center">
+  <img alt="import schema and annotation files by dragging and dropping" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-import-schema-drag-drop-files.png" width="450px">
+</p>
 
 And the second one: click on the schema box to open the file select dialog and upload file.
 
@@ -31,7 +33,7 @@ When the schema file is imported, the concept list view will show the concept na
 MedTator support multi-document annotation and the imported files are listed in the file list view. The number of imported files is displayed at the top the file list. To help users find the file to annotated easier, there is a filter box displayed at the top the file list, which support file name matching.
 
 <p align="center">
-  <img alt="the current working file and total number of files" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-file-number.png" width="250px">
+  <img alt="the current working file and total number of files" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-file-number.png" width="350px">
 </p>
 
 ## Entity annotation
@@ -46,7 +48,9 @@ The entity tag can be annotated through the tagging view by three steps:
 
 In addition to the entity annotation by clicking, MedTator also supports shortcut keys for quick annotation. In the concept list view and the popup menu, there is a number or a letter on the left of each concept name, which is the shortcut key for that concept. For example, as shown in the following figure, the number key `1` is assigned to the `VAX` concept, `2` to the `PYREXIA`, `3` to `CHILL`, `4` to `COUGH`, etc.
 
-![Annotation shortcut keys](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-shortcut-keys.png)
+<p align="center">
+  <img alt="Annotation shortcut keys" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-shortcut-keys.png" width="500px">
+</p>
 
 With the shortcut keys, the entity annotation could be done in just two steps:
 
@@ -66,7 +70,10 @@ The relation concept could be added by the following steps:
 1.	Click on the annotated tag, a popup menu will be displayed which contains available relation concepts. You could select the one which is needed.
 2.	A floating panel would be displayed based on the relation concept decided by the previous step, you could (1) click on the tag to be added and select the attribute from the popup menu. Or (2) use this floating panel to change other attributes and finish relation annotation.
 
-![add relation tag in tagging view in two ways](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-rel-tag-in-tagging-view.png)
+<p align="center">
+  <img alt="add relation tag in tagging view in two ways" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-rel-tag-in-tagging-view.png" width="500px">
+</p>
+
 
 For example, as shown in the above figure, we have added two entity tags, i.e., a severity tag “mild” and an AE tag “pain”. First, you could click on the “pain” tag, a popup menu will be displayed, and you could click the “LK_AE_SVRT – link_AE” option in this menu to add “pain” tag as an attribute in a new `LK_AE_SVRT` relation tag. Secondly, you could click on the “mild” tag and select “LK_AE_SVRT – link_SVRT” attribute to finish the relation annotation. 
 
