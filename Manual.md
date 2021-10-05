@@ -1,0 +1,1 @@
+This document provides an introduction into MedTator's basic functionality
