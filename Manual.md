@@ -19,7 +19,7 @@ MedTator supports two ways to import schema file and annotation files.
 The first one: drag and drop files from file explorer (e.g., Finder on MacOS) to the box.
 
 <p align="center">
-  <img alt="import schema and annotation files by dragging and dropping" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-import-schema-drag-drop-files.png" width="450px">
+  <img alt="import schema and annotation files by dragging and dropping" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-import-schema-drag-drop-files.png">
 </p>
 
 And the second one: click on the schema box to open the file select dialog and upload file.
