@@ -36,7 +36,9 @@ Then, click on the “doc_03.txt.xml” in the file list and the text will be di
 
 Or you could just click the “Accept All” in the menu bar to accept all hints:
 
-![accept hints](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/quickstart-accept-hints.png)
+<p align="center">
+    <img alt="accept hints" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/quickstart-accept-hints.png">
+</p>
 
 Once you update the annotations in any file, you will find a yellow disk icon will be displayed on the left of the file name, which indicates that this annotation file is changed (e.g., added new tags, deleted tags, or updated attribute values). You need to save this file otherwise the changes won’t be saved. You could click on the yellow disk icon or the “Save” button in the menu to save the current annotation file.
 
