@@ -20,7 +20,9 @@ In the MedTator repository, there is a `sample/` folder, which contains a minima
 
 As shown in the following figure, we could drag and drop the `.dtd` file to schema file box (the details of schema `.dtd` file are specified in “Annotation schema file” section), and the 3 `.xml` files to the annotation file box (the details of annotation `.xml` file are specified in “Annotation data file” section). MedTator will read and load those files from your local disk directly to your web browser.
 
-![drag and drop the schema and xml files](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/quickstart-import-files.png)
+<p align="center">
+    <img alt="drag and drop the schema and xml files" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/quickstart-import-files.png">
+</p>
 
 ## Annotate files
 
