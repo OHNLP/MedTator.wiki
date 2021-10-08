@@ -118,6 +118,15 @@ When annotating a document, a `spans` attribute will be created to indicate the 
 
 As shown in the above figure, the index number is character-based which means any character, such as alphabet, comma, semi-comma, and quote, will all be counted. The `SRVT` tag "Mild" starts from index 0 and ends at 3, so the spans attribute is "0~3". The AE tag "arm soreness" starts from index 5 and ends at 16, so the spans attribute is "5~16".
 
+Like MAE, the spans attribute could also be used for document-level annotation. By setting the spans to “#IMPLIED”, MedTator will make this concept support “non-consuming” annotation, i.e., the annotated tag is applied to the whole document instead of a text fragment. For example:
+
+```
+<!ATTLIST AE spans #IMPLIED >
+```
+
+If you add the above line to the schema, the `AE` concept will support “non-consuming” annotation. Then, when annotating a document, the `spans` attribute will be set to `-1~-1` to indicate this is a document-level tag. For more examples, you could check our [sample datasets](https://github.com/OHNLP/MedTator/tree/main/sample) and the in-app sample `Document-Level Annotation`.
+
+
 ### `argN` attribute
 
 When annotating a link tag, the `argN` attribute will be created to indicate the entity tag related in this link. You could define as many `argN` attributes as needed in one link concept. As shown in the sample schema, we defined two `argN` attributes, namely `arg0` and `arg1`. 

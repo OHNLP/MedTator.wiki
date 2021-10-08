@@ -59,6 +59,19 @@ With the shortcut keys, the entity annotation could be done in just two steps:
 
 For example, when annotating a `headache` concept, you could first highlight the token “headache” in the tagging view, then press the shortcut key `w`. 
 
+## Document-level annotation
+
+MedTator supports document-level annotation with customized schema file for document-level annotation task. As introduced in the schema file design, by setting the spans attribute for an entity concept, the said entity concept can be used for document-level annotation.
+
+To add a document-level annotation, the process is similar to entity annotation, but just takes two steps:
+
+1.	Right click in the tagging view (or tap with two fingers on trackpad in MacOS).
+2.	Click the concept name in the popup menu.
+
+![document-level annotation](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-doclevel-ann.png)
+
+Or, as shown in the above figure, you could also click the “+” button in the concept list to add a document-level tag.
+
 ## Relation annotation
 
 MedTator provides two methods to annotate a relation tag.
@@ -145,12 +158,9 @@ MedTator
 
 ## Basic summary
 
-MedTator provides a basic summary on the annotations in the Annotation tab. For example, if we import the COVID_VAX_AE sample, the Annotation may look like the following:
+MedTator provides a basic summary on the annotations in the Annotation tab. For example, if we import the `COVID_VAX_AE` sample, the Annotation may look like the following:
 
-
-<p align="center">
-  <img alt="annotation tab with the COVID_VAX_AE sample data imported" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-stat-basic-sum.png" width="350px">
-</p>
+![annotation tab with the COVID_VAX_AE sample data imported](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-stat-basic-sum.png)
 
 The left panel will show a basic summary, such as number of document and tags.
 
