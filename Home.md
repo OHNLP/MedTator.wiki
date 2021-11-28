@@ -52,7 +52,16 @@ The functions and features of MedTator are based on many open-source packages, w
 
 # Run Your Own Copy
 
-As MedTator is a serverless pure frontend web application, you could fork your own copy on GitHub and run it with your own domain name which is provided by GitHub. 
+As MedTator is a serverless pure frontend web application, there are two ways to run your own copy:
+
+1. Standalone version: MedTator itself is just a single HTML file which contains everything needed. So, you can just open the HTML file directly to use it offline. Moreover, we cached all libraries used in the `static` folder, so you can use it even without internet access.
+2. Online version: You could fork your own copy on GitHub and run it with your own domain name which is provided by GitHub. 
+
+## Download Standalone Version
+
+You could just download the whole repo and double click the `docs/local.html` to open the standalone version. Or you could find a release zip file which only contains the standalone version. 
+
+## Fork Online Version
 
 * First, go to the homepage of the MedTator repository https://github.com/OHNLP/MedTator
 * Secondly, you could find a “Fork” button in the top right, next to the star button. Click this “Fork” button and follow the instruction to fork MedTator repository to your own GitHub account.
