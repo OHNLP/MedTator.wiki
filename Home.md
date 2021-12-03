@@ -59,13 +59,13 @@ As MedTator is a serverless pure frontend web application, there are two ways to
 
 ## Download Standalone Version
 
-You could find a release zip file which only contains the standalone version in the release page:
+You could find the release link on the repo homepage:
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/home-download-release-link.png" width="90%">
 </p>
 
-Then, you could find the standalone version zip file:
+Then, you could find the release zip file that only contains the standalone version:
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/home-download-release-zip.png" width="90%">
