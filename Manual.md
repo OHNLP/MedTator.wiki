@@ -189,7 +189,11 @@ In addition to the text, MedTator could also export the annotations to .tsv file
 
 ## How to use the exported data
 
+The exported IOB2/BIO format files can be used for name-entity recognition training / evaluation task. For example, you can fine-tune a BERT-based model with the exported IOB2 / BIO format files. For more technical details, see HuggingFace document (https://huggingface.co/docs/transformers/v4.13.0/en/custom_datasets). 
 
+The exported MedTagger ruleset package could be used by MedTagger IE rule engine (https://github.com/OHNLP/MedTagger) .
+
+The exported jsonl format pattern file can be used by spaCy NLP rule-based entity recognition module. It contains entity patterns defined by spaCy (https://spacy.io/usage/rule-based-matching#entityruler) and can be read to load patterns for named entity and text classification labelling. 
 
 
 # IAA tab
