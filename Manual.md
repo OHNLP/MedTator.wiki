@@ -154,7 +154,7 @@ As shown in the above figure, MedTator provides two ways to save annotation file
 
 # Statistics tab
 
-MedTator
+MedTator provides real-time statistics on the annotated tags. Whenever a new annotation is added or existing annotation is modified, the statistics can be updated in this tab.
 
 ## Basic summary
 
@@ -170,7 +170,6 @@ The left panel will show a basic summary, such as number of document and tags.
 In addition to the basic summary, the statistics tab will also show the detailed annotation tags in each entity concept with the source file location. For example, as shown in the figure, the “mild” SVRT tag is annotated twice in two files. One is in the doc1.txt.xml, the other one is in the doc2.txt.xml file.
 
 
-
 # Export tab
 
 MedTator could export the annotations to different format for downstream tasks. The detailed format may be changed in future. For example, by clicking the “Tag Text” button, MedTator will create a `.tsv` file which contains the concept name, annotated text, and the count:
@@ -180,11 +179,17 @@ MedTator could export the annotations to different format for downstream tasks. 
   <img alt="export as tag and text" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-export-text.png" width="550px">
 </p>
 
+
 By clicking the “Tag & Sentence” button, MedTator will create a .tsv file which contains more columns on the context information of each annotated tag.
 
 ![export as tag with context sentence](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-export-text-sent.png)
 
 In addition to the text, MedTator could also export the annotations to .tsv file in IOB2/BIO format for name-entity recognition, to [MedTagger](https://github.com/OHNLP/MedTagger) ruleset package, or jsonl format for [spaCy](https://spacy.io/) ruleset. More formats will be added in future to support other downstream tasks.
+
+
+## How to use the exported data
+
+
 
 
 # IAA tab

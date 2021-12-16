@@ -4,9 +4,9 @@ MedTator is a serverless web tool that focuses on the core steps related to corp
 
 ## What does "serverless" mean?
 
-"Serverless" does not mean that you don't need to prepare a server for MedTator (although you certainly can by using other public services), nor does it mean that MedTator is lacking in some annotation functionality. The "serverless" means that MedTator can process data 100% within your web browser. 
+"Serverless" does not mean that you cannot put MedTator on a server (you certainly can access MedTator by any web server), nor does it mean that MedTator lacks any annotation functionality. The "serverless" means that MedTator can process data 100% within your web browser and no need for a server support. 
 
-Therefore, MedTator won't send any information to others, it won't keep any data or annotation out of your local environment, and it won't save any user operation (e.g., mouse click, key press, etc.). 
+Therefore, MedTator won't send any information to any place, it won't keep any data or annotation out of your local environment, and it won't save any user operation (e.g., mouse click, key press, etc.). You can use MedTator via internet as a web page or locally like a standalone program.
 
 ## Background
 
