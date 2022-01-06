@@ -231,6 +231,14 @@ The IAA result contains three panels, (A) summary showing the overall F1 and the
 
 Then, the document level panel shows the detailed tags, order by the concept. In this panel, the results are displayed in three columns, the first column is the annotations from annotator A, the second column is the from annotator B, and the last column is for adjudication. In each column, the tags are displayed in dotted boxes with the attributes and context text. If a tag is agreed by both annotators, it will be displayed as a green dotted box in both first and second column. If a tag is only annotated by one annotator, it will be displayed as a red dotted box in one column. 
 
+You can also export the IAA result as an Excel xlsx file to check details in other software:
+
+![IAA calculation result export](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-export-report-button.png)
+
+Then, in the downloaded report file, you could file three sheets which contain the summary of overall F1 score, the summary of each file, and the details of each tag:
+
+![IAA calculation exported report](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-exported-report.png)
+
 ## Adjudication
 
 The adjudication column in the document level will generate a default gold standard based on the annotations from both annotator A and B. You could accept or reject a tag by clicking the “Accept” or “Reject” button displayed on the top left of a tag box. When the adjudication on one document is finished, you could set a green checked mark on this document. This check mark is just for a visual reminder, and it won’t affect the annotations.
