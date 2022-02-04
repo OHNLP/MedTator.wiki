@@ -235,7 +235,7 @@ You can also export the IAA result as an Excel xlsx file to check details in oth
 
 ![IAA calculation result export](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-export-report-button.png)
 
-Then, in the downloaded report file, you could file three sheets which contain the summary of overall F1 score, the summary of each file, and the details of each tag:
+Then, in the downloaded report file, you could file four sheets which contain the summary of overall F1 score, the summary of each file, the details of each tag annotated by two annotators, and adjudication tab.
 
 ![IAA calculation exported report](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-exported-report.png)
 
