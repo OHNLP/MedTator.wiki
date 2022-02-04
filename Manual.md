@@ -238,7 +238,12 @@ You can export the IAA result as an Excel xlsx file to check details in other so
 
 Then, in the downloaded report file, you could file four sheets which contain the summary of overall F1 score, the summary of each file, the details of each tag annotated by two annotators, and adjudication tab.
 
-![IAA calculation exported report](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-exported-report.png)
+![IAA calculation exported report](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-exported-report-4sheets.png)
+
+In the 4th tab of the adjudication, the IAA calculation results of each matched tags are displayed.
+The annotated tags from two annotators are listed side by side for comparison and rendered in two different colors.
+
+![IAA calculation exported report](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-exported-report-sheet-adju.png)
 
 ## Adjudication
 
