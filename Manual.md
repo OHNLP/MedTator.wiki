@@ -220,7 +220,6 @@ By default, the overlap ratio is 50%, which means both annotators would have an 
 
 After setting the overlap ratio, you could click the “Calculate All” button to calculate the F-score from different levels.
 
-
 ![calculate the IAA F-score](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-calc-button.png)
 
 Then MedTator will use the given overlap ratio to calculate the F-score, the result would look like the following according to the annotations:
@@ -231,7 +230,9 @@ The IAA result contains three panels, (A) summary showing the overall F1 and the
 
 Then, the document level panel shows the detailed tags, order by the concept. In this panel, the results are displayed in three columns, the first column is the annotations from annotator A, the second column is the from annotator B, and the last column is for adjudication. In each column, the tags are displayed in dotted boxes with the attributes and context text. If a tag is agreed by both annotators, it will be displayed as a green dotted box in both first and second column. If a tag is only annotated by one annotator, it will be displayed as a red dotted box in one column. 
 
-You can also export the IAA result as an Excel xlsx file to check details in other software:
+## IAA Report
+
+You can export the IAA result as an Excel xlsx file to check details in other software:
 
 ![IAA calculation result export](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-export-report-button.png)
 
