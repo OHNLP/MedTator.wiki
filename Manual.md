@@ -160,14 +160,19 @@ MedTator provides real-time statistics on the annotated tags. Whenever a new ann
 
 MedTator provides a basic summary on the annotations in the Annotation tab. For example, if we import the `COVID_VAX_AE` sample, the Annotation may look like the following:
 
-![annotation tab with the COVID_VAX_AE sample data imported](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-stat-basic-sum.png)
+![the basic summary](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-stat-basic-sum-20220218.png)
 
 The left panel will show a basic summary, such as number of document and tags.
 
 
 ## Annotated tag statistics
 
-In addition to the basic summary, the statistics tab will also show the detailed annotation tags in each entity concept with the source file location. For example, as shown in the figure, the “mild” SVRT tag is annotated twice in two files. One is in the doc1.txt.xml, the other one is in the doc2.txt.xml file.
+In addition to the basic summary, the summaries of each file are also displayed in a heatmap to help understand how many tags are annotated for each file and each concept. You can also donwload the summary and report as an Excel file.
+
+
+![the exported statistics](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-stat-report.png)
+
+Moreover, the statistics tab will also show the detailed annotation tags in each entity concept with the source file location. For example, as shown in the figure, the “mild” SVRT tag is annotated twice in two files. One is in the doc1.txt.xml, the other one is in the doc2.txt.xml file.
 
 
 # Export tab
