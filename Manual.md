@@ -10,13 +10,13 @@ This tab allows the user to annotate texts according to pre-defined schema by co
 3.	C: the concept list view shows all entity and relation concepts in the schema and the count of each concept annotated in the selected file.
 4.	D: the tag list view shows the detailed information of the annotated tags, such as spans, text, and attributes.
 
-![4 views](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-4views.png)
+![4 views](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-4views-20220218.png)
 
 ## Schema and annotation files import 
 
 MedTator supports two ways to import schema file and annotation files.
 
-The first one: drag and drop files from file explorer (e.g., Finder on MacOS) to the box.
+The first one: drag and drop files from file explorer (e.g., Finder on MacOS) to the box. You can also drag a folder that contains the  XML files or TXT files to import the annotation files.
 
 <p align="center">
   <img alt="import schema and annotation files by dragging and dropping" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-import-schema-drag-drop-files.png">
