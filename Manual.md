@@ -59,6 +59,34 @@ With the shortcut keys, the entity annotation could be done in just two steps:
 
 For example, when annotating a `headache` concept, you could first highlight the token “headache” in the tagging view, then press the shortcut key `w`. 
 
+## Discontinuous span annotation
+
+MedTator supports discontinuous span annotation by using additional key.
+
+For Windows and Linux systems:
+
+1. hold down the `Ctrl` on the keyboard,
+2. and while still holding the `Ctrl`, highlight each token you want to annotate,
+3. once all discontinuous tokens are highlighted, release the `Ctrl` and right click mouse on any position in the editor.
+
+The following video demonstrates how to do that:
+
+<p align="center">
+  <img alt="Annotation shortcut keys" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-discon-spans-on-win.png">
+</p>
+
+For macOS system:
+
+1. hold down the `command`/`cmd` on the keyboard,
+2. and while still holding the `command`/`cmd`, highlight each token you want to annotate,
+3. once all discontinuous tokens are highlighted, release the `command`/`cmd` and right click mouse on any position in the editor.
+
+The following video demonstrates how to do that:
+
+<p align="center">
+  <img alt="Annotation shortcut keys" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-discon-spans-on-mac.png">
+</p>
+
 ## Document-level annotation
 
 MedTator supports document-level annotation with customized schema file for document-level annotation task. As introduced in the schema file design, by setting the spans attribute for an entity concept, the said entity concept can be used for document-level annotation.
