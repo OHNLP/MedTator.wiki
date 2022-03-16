@@ -72,7 +72,7 @@ For Windows and Linux systems:
 The following video demonstrates how to do that:
 
 <p align="center">
-  <img alt="Annotation shortcut keys" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-discon-spans-on-win.png">
+  <img alt="Discontinuous span annotation on Windows and Linux" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-discon-spans-on-win.png">
 </p>
 
 For macOS system:
@@ -84,7 +84,7 @@ For macOS system:
 The following video demonstrates how to do that:
 
 <p align="center">
-  <img alt="Annotation shortcut keys" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-discon-spans-on-mac.png">
+  <img alt="Discontinuous span annotation on macOS" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-discon-spans-on-mac.png">
 </p>
 
 ## Document-level annotation
