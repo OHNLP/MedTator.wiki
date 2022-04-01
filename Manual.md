@@ -249,19 +249,38 @@ After import the annotations from two annotators, you could specify the overlap 
 
 ![the overlap ratio for IAA calculation](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-overlap.png)
 
-By default, the overlap ratio is 50%, which means both annotators would have an agreement on an annotated text in the same concept if both of them annotated it and the overlap of the annotated tag is equal or greater than 50%. For example, as shown in the above figure, annotator A annotated an AE concept “left arm soreness”, while annotator B annotate the “arm soreness at elbow”. These two annotated tags are not exactly match each other, so it is needed to calculate how much the overlap is to decide whether two annotators have an agreement on the annotation. As we can see in the figure, the spans of the overlapped part is 5~16, which is 12 characters, and the whole annotation covers spans 0~25, which is 26 characters. So the overlap ratio of these two tags is 12 / 26 = 46.15%. As it is smaller than the defined threshold 50%, there is no agreement on this annotation. The results of all tags from both annotators will be used in the calculation of the file-level, concept-level, and overall IAA score.
+By default, the overlap ratio is 50%, which means both annotators would have an agreement on an annotated text in the same concept if both of them annotated it and the overlap of the annotated tag is equal or greater than 50%. 
+For example, as shown in the above figure, annotator A annotated an AE concept “left arm soreness”, while annotator B annotate the “arm soreness at elbow”. 
+These two annotated tags are not exactly match each other, so it is needed to calculate how much the overlap is to decide whether two annotators have an agreement on the annotation. 
+As we can see in the figure, the spans of the overlapped part is 5-16, which is 12 characters, and the whole annotation covers spans 0-25, which is 26 characters. So the overlap ratio of these two tags is 12 / 26 = 46.15%. As it is smaller than the defined threshold 50%, there is no agreement on this annotation. The results of all tags from both annotators will be used in the calculation of the file-level, concept-level, and overall IAA score.
 
-After setting the overlap ratio, you could click the “Calculate All” button to calculate the F-score from different levels.
+After setting the overlap ratio, you could click the “Calculate” button to calculate the IAA from different levels.
 
 ![calculate the IAA F-score](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-calc-button.png)
 
-Then MedTator will use the given overlap ratio to calculate the F-score, the result would look like the following according to the annotations:
+Then MedTator will use the given overlap ratio to calculate, the result would look like the following according to the annotations:
 
 ![IAA calculation result](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-result-list.png)
 
+By default, MedTator will show the F1 score results. 
 The IAA result contains three panels, (A) summary showing the overall F1 and the concept level F1, (B) the file level result showing the detailed results of the selected concept level grouped by file, and (C) the document level result showing the detailed tags. All panels linked with each other, when clicking on the concept or the file item, other views will be updated accordingly. As show in the above figure, when selected the “OVERALL” F1 in the summary, the files will show the results of all tags. For the doc1.txt.xml, annotator A and B achieves a F1 result of 0.44. the label “AB: 2” indicates that both annotator A and B agree on the 2 annotations, “A+: 0” indicates that there is no annotation that only agreed by annotator A, and “B+: 5” indicates that there are 5 tags that are only annotated by annotator B.
 
 Then, the document level panel shows the detailed tags, order by the concept. In this panel, the results are displayed in three columns, the first column is the annotations from annotator A, the second column is the from annotator B, and the last column is for adjudication. In each column, the tags are displayed in dotted boxes with the attributes and context text. If a tag is agreed by both annotators, it will be displayed as a green dotted box in both first and second column. If a tag is only annotated by one annotator, it will be displayed as a red dotted box in one column. 
+
+## Measures of IAA
+
+MedTator supports different measures of IAA, including F1 score and Cohen's Kappa coefficient.
+After clicking the `Calculate` button, MedTator will automatically calcuate all measures.
+You can specify the measure to be displayed:
+
+![IAA results selection](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-cohen-kappa.png)
+
+For example, by selecting the Cohen's Kappa Coefficient, the results will look like the following:
+
+<p>
+<img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-cohen-kappa-sample.png" alt="IAA result of Cohen's Kappa">
+</p>
+
 
 ## IAA Report
 
