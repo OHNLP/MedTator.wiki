@@ -200,6 +200,14 @@ By clicking the `New` button in the schema editor, a blank schema with `NEW_SCHE
 The schema name will be used as the XML root tag for annotation file, so the schema name can only contain numbers, alphabets, and underscore symbol "_".
 As shown in the following figure, there are no tags in this blank schema.
 
+The sample schemas include:
+
+- 1.1 **Minimal Task**: a very simple annotation task for COVID-19 symptoms, which contains only one entity tag with two attributes to annotate.
+- 1.2 **Two Entities and One Relation**: a simple annotation task for COVID-19 vaccine adverse event and severity.
+- 1.3 **Nine Entities and One Relation**: this annotation task is designed for COVID-19 vaccine adverse events which contain more typical sympton names.
+- 1.4 **Eleven Entities for Document-Level Annotation**: this annotation task is for document-level annotation task.
+
+
 <p>
 <img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-new-schema.png" width="500px">
 </p>
