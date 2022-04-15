@@ -184,6 +184,16 @@ Then the UI of the schema editor will show as follows:
 <img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-blank-editor.png" width="500px">
 </p>
 
+## Load sample schema
+
+By clicking the drop down list, sample schemas will be listed. We will add more sample schema to MedTator, so the actual list may be different from the figure below.
+
+<p>
+<img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-load-sample.png" width="500px">
+</p>
+
+After selecting the sample schema, you can click the `Load` buton to load the selected sample in the schema editor. Attention, loading a sample schema will cause losing the current schema in editor (it will NOT affect the schema in Annotation).
+
 ## Create a new schema
 
 By clicking the `New` button in the schema editor, a blank schema with `NEW_SCHEMA` as the schema name. 
