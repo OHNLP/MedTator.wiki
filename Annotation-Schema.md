@@ -194,12 +194,6 @@ By clicking the drop down list, sample schemas will be listed. We will add more 
 
 After selecting the sample schema, you can click the `Load` buton to load the selected sample in the schema editor. Attention, loading a sample schema will cause losing the current schema in editor (it will NOT affect the schema in Annotation).
 
-## Create a new schema
-
-By clicking the `New` button in the schema editor, a blank schema with `NEW_SCHEMA` as the schema name. 
-The schema name will be used as the XML root tag for annotation file, so the schema name can only contain numbers, alphabets, and underscore symbol "_".
-As shown in the following figure, there are no tags in this blank schema.
-
 The sample schemas include:
 
 - 1.1 **Minimal Task**: a very simple annotation task for COVID-19 symptoms, which contains only one entity tag with two attributes to annotate.
@@ -207,6 +201,12 @@ The sample schemas include:
 - 1.3 **Nine Entities and One Relation**: this annotation task is designed for COVID-19 vaccine adverse events which contain more typical sympton names.
 - 1.4 **Eleven Entities for Document-Level Annotation**: this annotation task is for document-level annotation task.
 
+
+## Create a new schema
+
+By clicking the `New` button in the schema editor, a blank schema with `NEW_SCHEMA` as the schema name. 
+The schema name will be used as the XML root tag for annotation file, so the schema name can only contain numbers, alphabets, and underscore symbol "_".
+As shown in the following figure, there are no tags in this blank schema.
 
 <p>
 <img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-new-schema.png" width="500px">
