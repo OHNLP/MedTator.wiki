@@ -12,7 +12,7 @@ This tab allows the user to annotate texts according to pre-defined schema by co
 
 ![4 views](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-4views-20220218.png)
 
-## Schema and annotation files import 
+## Schema and annotation files import
 
 MedTator supports two ways to import schema file and annotation files.
 
@@ -317,3 +317,28 @@ You could download the adjudication results of all documents in a zip file by cl
 ![Adjudication result download](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-iaa-download.png)
 
 Then you could use the exported file as gold standard for downstream tasks.
+
+
+
+
+# Converter Tab
+
+In this tab, MedTator can convert the data files of other formats to MedTator's XML format.
+This function can be used for adjudication, transfer legacy projects, and error analysis.
+As the difference between formats, the converted results may LOSE information due to various factors.
+Please double check the results carefully. 
+You can also contact us to discuss the issue you met.
+
+## MedTagger
+
+[MedTagger](https://github.com/OHNLP/MedTagger)'s default output results (.ann files) can be converted to MedTator format.
+
+![Converter UI](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-converter-usage-medtagger.png)
+
+Before converting, please loaded the annotation schema in the Annotation Tab.
+To convert the MedTagger's results, you need to follow these steps:
+
+1. **Load the text files**. As MedTator format uses raw text as part of the annotation file, you need to provide the raw text files (.txt). You can drag and drop many files to the box, or a folder that contains the text files (.txt). 
+2. **Load the output files**. The MedTagger output files (.ann) will be used to generated the `tags` in the MedTator format. You can drag and drop many files to the box, or a folder that contains the MedTagger output files (.ann). The file names of the MedTagger output files MUST be the text file name with ".ann" as suffix, otherwise MedTator cannot match the file correctly.
+3. **Click the `Convert Files` button**. MedTator will read the given files, extract the data for tagging, generate the new files of MedTator format. During the process, the `start`, `end`, `norm`, and `text` attributes in the MedTagger .ann files will be used for converting, while other attributes will be ignored.
+4. **Click the `Download as zip` button**. Once the conversion is finished. You can download all the converted XML files in a zip file for further usage.
