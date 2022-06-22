@@ -179,6 +179,17 @@ As shown in the above figure, MedTator provides two ways to save annotation file
 * B: Save a specific file. By clicking the yellow disk icon that is on the left of a file name, the corresponding file will be saved. In the above figure, when clicking the yellow disk icon, the “doc1.txt.xml” will be saved. The current working file “doc2.txt.xml” will **NOT** be saved, because the clicked yellow disk button is linked to the “doc1.txt.xml”.
 
 
+## Set file labels
+
+MedTator support color labels for annotation files.
+As shown in the following figure, users can set color labels by clicking the button or the item in the dropdown list.
+Then the label will be displayed before the filename accordingly.
+
+<p align="center">
+  <img alt="Set file labels" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-set-file-labels.png" width="250px">
+</p>
+
+Users can also remove the label by clicking the item in the dropdown list.
 
 # Statistics tab
 
