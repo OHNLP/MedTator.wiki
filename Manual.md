@@ -319,6 +319,16 @@ You could download the adjudication results of all documents in a zip file by cl
 Then you could use the exported file as gold standard for downstream tasks.
 
 
+## Adjudication in Annotation Tab
+
+You can use the Annotation Tab to further adjudicate the annotations.
+
+As shown in the following figure, you can revise the agreement status of each tag to make it easier to be identified whether a tag is adjudicated.
+
+![Adjudication in Annotation Tab](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-set-annotator-in-list.png)
+
+In addition, you can also use the `Set Labels` button in the ribbon menu to update the status of an annotation file.
+For example, setting a green label means the annotation file is adjudicated; yellow means it is with concerns; red means high risk, etc.
 
 
 # Converter Tab
