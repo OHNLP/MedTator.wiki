@@ -5,10 +5,15 @@ We adopt the same annotation file format used by MAE (Stubbs, 2011; Rim, Kyeongm
 <TASK_NAME>
   <TEXT></TEXT>
   <TAGS></TAGS>
+  <META></META>
 </TASK_NAME>
 ```
 
-The annotation XML file has a root element named as the annotation task name. Within that root element, there are two elements, TEXT element and TAGS element. The TEXT element contains the raw text of a text file for annotation, which comes from the .txt file. The TAGS element contains all the tags annotated, with detailed attribute values (e.g., id, spans, text, etc.). The element names in the TAGS elements are defined in the sample schema, i.e., each concept name is used as an element name in the XML file.
+The annotation XML file has a root element named as the annotation task name. Within that root element, there are three elements, TEXT element, TAGS element, and META element. 
+
+- The TEXT element contains the raw text of a text file for annotation, which comes from the .txt file. 
+- The TAGS element contains all the tags annotated, with detailed attribute values (e.g., id, spans, text, etc.). The element names in the TAGS elements are defined in the sample schema, i.e., each concept name is used as an element name in the XML file. 
+- The META element contains the meta-data of an annotation file, such as labels and other information. For most of time, this element can be empty and this element is also optional.
 
 
 For example, using the sample schema file, we annotate a text file `pain_10.txt`, which looks like the following:
@@ -32,6 +37,7 @@ Then, when user saves the annotation, MedTator will create an annotation XML fil
 <AE spans="167~171" text="pain" id="A0" certainty="positive" comment=""/>
 <LK_AE_SVRT id="L0" link_AEID="A0" link_AEText="pain" link_SVRTID="S0" link_SVRTText="terrible" comment=""/>
 </TAGS>
+<META/>
 </COVID_VAX_AE>
 ```
 
