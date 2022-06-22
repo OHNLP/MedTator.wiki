@@ -185,9 +185,7 @@ MedTator support color labels for annotation files.
 As shown in the following figure, users can set color labels by clicking the button or the item in the dropdown list.
 Then the label will be displayed before the filename accordingly.
 
-<p align="center">
-  <img alt="Set file labels" src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-set-file-labels.png" width="250px">
-</p>
+![Set file labels](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-set-file-labels.png)
 
 Users can also remove the label by clicking the item in the dropdown list.
 
