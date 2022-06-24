@@ -345,7 +345,7 @@ You can also contact us to discuss the issue you met.
 
 ![Converter UI](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-converter-usage-medtagger.png)
 
-Before converting, please loaded the annotation schema in the Annotation Tab.
+Before converting, please load the annotation schema (the .dtd file) in the Annotation Tab.
 To convert the MedTagger's results, you need to follow these steps:
 
 1. **Load the text files**. As MedTator format uses raw text as part of the annotation file, you need to provide the raw text files (.txt). You can drag and drop many files to the box, or a folder that contains the text files (.txt). 
