@@ -1,3 +1,5 @@
+To initialize the annotation data file (.xml), you can use the `Converter Tab` in MedTator. 
+
 We adopt the same annotation file format used by MAE (Stubbs, 2011; Rim, Kyeongmin, 2016) to save annotations. The annotations are saved in XML format file, which follows the settings defined in the schema file. The basic structure of the annotation XML file is as follows:
 
 ```xml
