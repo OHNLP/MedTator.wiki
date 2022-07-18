@@ -276,7 +276,7 @@ When annotating a document, a `spans` attribute will be created to indicate the 
 
 As shown in the above figure, the index number is character-based which means any character, such as alphabet, comma, semi-comma, and quote, will all be counted. The `SRVT` tag "Mild" starts from index 0 and ends at 3, so the spans attribute is "0~3". The AE tag "arm soreness" starts from index 5 and ends at 16, so the spans attribute is "5~16".
 
-Like MAE, the spans attribute could also be used for document-level annotation. By setting the spans to “#IMPLIED”, MedTator will make this concept support “non-consuming” annotation, i.e., the annotated tag is applied to the whole document instead of a text fragment. For example:
+Like MAE, the `spans` attribute could also be used for document-level annotation. By setting the `spans` attribute to “#IMPLIED”, MedTator will make this concept support “non-consuming” annotation, i.e., the annotated tag is applied to the whole document instead of a text fragment. For example:
 
 ```
 <!ATTLIST AE spans #IMPLIED >
