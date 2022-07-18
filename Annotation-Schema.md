@@ -1,4 +1,162 @@
-MedTator supports customized annotation schema for different tasks. Users could define an annotation schema by creating a text file. We adopt the same DTD (Document Type Definitions) file format used by [MAE](https://github.com/keighrim/mae-annotation/wiki/defining-dtd) (Stubbs, 2011; Rim, Kyeongmin, 2016) as our schema file definition, which includes the following three parts:
+MedTator supports customized annotation schema for different tasks. 
+Users could define an annotation schema by creating a text file. 
+To create an annotation schema easier, we present a schema editor that is built within MedTator. 
+
+# Schema Editor
+
+You can use any text editor or code editor to create an annotation schema, such as Sublime Text and Visual Studio Code. To help to create an annotation schema without writing code, we developed a lightweight schema editor and integrated it into the MedTator. 
+The `Schema Editor` button is in the ribbon menu of the annotation tab, just next to the `Sample` button.
+
+You can click the `Schema` icon to open this tool (or select other options from the dropdown list to start the editor with the current schema or a blank new schema, then the UI will be different):
+
+<p>
+<img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-menu-button.png" width="500px">
+</p>
+
+Then the UI of the schema editor will show as follows:
+
+<p>
+<img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-blank-editor.png" width="500px">
+</p>
+
+## Load sample schema
+
+By clicking the drop down list, sample schemas will be listed. We will add more sample schema to MedTator, so the actual list may be different from the figure below.
+
+<p>
+<img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-load-sample.png" width="500px">
+</p>
+
+After selecting the sample schema, you can click the `Load` buton to load the selected sample in the schema editor. Attention, loading a sample schema will cause losing the current schema in editor (it will NOT affect the schema in Annotation).
+
+The sample schemas include:
+
+- 1.1 **Minimal Task**: a very simple annotation task for COVID-19 symptoms, which contains only one entity tag with two attributes to annotate.
+- 1.2 **Two Entities and One Relation**: a simple annotation task for COVID-19 vaccine adverse event and severity.
+- 1.3 **Nine Entities and One Relation**: this annotation task is designed for COVID-19 vaccine adverse events which contain more typical sympton names.
+- 1.4 **Eleven Entities for Document-Level Annotation**: this annotation task is for document-level annotation task.
+
+
+## Create a new schema
+
+By clicking the `New` button in the schema editor, a blank schema with `NEW_SCHEMA` as the schema name. 
+The schema name will be used as the XML root tag for annotation file, so the schema name can only contain numbers, alphabets, and underscore symbol "_".
+As shown in the following figure, there are no tags in this blank schema.
+
+<p>
+<img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-new-schema.png" width="500px">
+</p>
+
+You can click the `+ Tag` button to add new tag (i.e., concept name to be annotated). 
+For example, when a new tag is added, the tool will make a new name.
+You can modify this name, and the name can only contain numbers, alphabets, and underscore symbol "_".
+
+For entity tag, the tag is span-based by default. 
+You can change to `DOCUMENT + SPAN` to support document-level annotation.
+
+<p>
+<img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-new-etag.png" width="500px">
+</p>
+
+As shown in the following figure, you can click the `+ Attr` button to add new attribute to the corresponding tag
+The tool will create a new attribute with `new_attr_N` as the attribute name.
+The attribute type is `TEXT` by default, which can be used to added text content to an annotation, such as comments or details.
+
+<p>
+<img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-new-etag-attr.png" width="500px">
+</p>
+
+You can also select `LIST` type and then define a value list for this attribute.
+By clicking the `ITEMS` input box, the tool will ask for the values as shown in the following figure.
+The value list **MUST** be seperated by the pipe symbol "|".
+Once your inputed the values, you can also specify the default value from the list.
+
+![spans attribute example](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-new-etag-attr-list.png)
+
+
+By clicking the minus symbol `-` button, you can delete an attribute or a tag.
+As shown in the following figure, the tool will ask for confirmation.
+
+<p>
+<img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-del-tag.png" width="500px">
+</p>
+
+For relation tag, the editing process is similar.
+But you can specify a different type of attribute for an relation tag, which is the `LINK` type.
+This type can be used for annotating relations between annotated entities.
+
+<p>
+<img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-new-ltag-attrs.png" width="500px">
+</p>
+
+For example, as shown in the following figure, you can specify two entities have a relationship with the above schema.
+
+![spans attribute example](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-new-ltag-attrs-sample.png)
+
+
+Once you finished editing schema, you can download it as a `.yaml` file, or `.json` or `.dtd` for future use.
+Or you can use it directly in the annotation tab to test it.
+
+
+# YAML and JSON Format
+
+Thanks @glacierck and @varna9000 for their suggestions [#7](../issues/7), we added the YAML / JSON format for creating annotation schema. You can use the Schema Editor to create/edit schema and save the schema as a `.yaml` or `.json` file.
+
+Here we present a simple sample schema file for the COVID-19 vaccine adverse event annotation task, which is as same as the schema described in the DTD format.
+
+```
+# A sample YAML format schema
+name: COVID_VAX_AE
+etags:
+- name: AE
+  attrs:
+  - name: certainty
+    vtype: list
+    values: 
+    - positive
+    - negated
+    - possible
+    default_value: positive
+  - name: comment
+    vtype: text
+    default_value: NA
+
+- name: SVRT
+  attrs:
+  - name: severity
+    vtype: list
+    values: 
+    - mild
+    - moderate
+    - severe
+    - NA
+    default_value: NA
+  - name: comment
+    vtype: text
+    default_value: NA
+
+rtags:
+- name: LK_AE_SVRT
+  attrs:
+  - name: LK_AE_SVRT
+    vtype: idref
+  - name: link_SVRT
+    vtype: idref
+  - name: comment
+    vtype: text
+    default_value: NA
+```
+
+There are three parts defined in the schema:
+
+1. Task name: the name of this schema, which is used as the task identification
+2. Entity concepts: the entity concept to be tagged in this task, and the attribute of the concept that describes certain aspects
+3. Relation concepts: the relation concepts to be tagged, which link serveral entities tagged.
+
+
+# DTD Format
+
+We adopt the same DTD (Document Type Definitions) file format used by [MAE](https://github.com/keighrim/mae-annotation/wiki/defining-dtd) (Stubbs, 2011; Rim, Kyeongmin, 2016) as our schema file definition, which includes the following three parts:
 
 * Task name: the name of this schema, which is used as the task identification
 * Concept name: the concept to be tagged in this task
@@ -168,99 +326,6 @@ The attribute value could be mandatory or optional by specifying the `#REQUIRED`
 
 Although sometimes some attributes may be necessary, considering the actual situation of the data may not meet expectations, some flexibility should be considered when designing the schema.
 
-# Schema Editor
-
-You can use any text editor or code editor to create an annotation schema, such as Sublime Text and Visual Studio Code. To help to create an annotation schema without writing code, we developed a lightweight schema editor and integrated it into the MedTator. 
-The `Schema Editor` button is in the ribbon menu of the annotation tab, just next to the `Sample` button.
-You can click the `Schema` icon to open this tool (or select other options from the dropdown list to start the editor with the current schema or a blank new schema, then the UI will be different):
-
-<p>
-<img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-menu-button.png" width="500px">
-</p>
-
-Then the UI of the schema editor will show as follows:
-
-<p>
-<img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-blank-editor.png" width="500px">
-</p>
-
-## Load sample schema
-
-By clicking the drop down list, sample schemas will be listed. We will add more sample schema to MedTator, so the actual list may be different from the figure below.
-
-<p>
-<img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-load-sample.png" width="500px">
-</p>
-
-After selecting the sample schema, you can click the `Load` buton to load the selected sample in the schema editor. Attention, loading a sample schema will cause losing the current schema in editor (it will NOT affect the schema in Annotation).
-
-The sample schemas include:
-
-- 1.1 **Minimal Task**: a very simple annotation task for COVID-19 symptoms, which contains only one entity tag with two attributes to annotate.
-- 1.2 **Two Entities and One Relation**: a simple annotation task for COVID-19 vaccine adverse event and severity.
-- 1.3 **Nine Entities and One Relation**: this annotation task is designed for COVID-19 vaccine adverse events which contain more typical sympton names.
-- 1.4 **Eleven Entities for Document-Level Annotation**: this annotation task is for document-level annotation task.
-
-
-## Create a new schema
-
-By clicking the `New` button in the schema editor, a blank schema with `NEW_SCHEMA` as the schema name. 
-The schema name will be used as the XML root tag for annotation file, so the schema name can only contain numbers, alphabets, and underscore symbol "_".
-As shown in the following figure, there are no tags in this blank schema.
-
-<p>
-<img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-new-schema.png" width="500px">
-</p>
-
-You can click the `+ Tag` button to add new tag (i.e., concept name to be annotated). 
-For example, when a new tag is added, the tool will make a new name.
-You can modify this name, and the name can only contain numbers, alphabets, and underscore symbol "_".
-
-For entity tag, the tag is span-based by default. 
-You can change to `DOCUMENT + SPAN` to support document-level annotation.
-
-<p>
-<img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-new-etag.png" width="500px">
-</p>
-
-As shown in the following figure, you can click the `+ Attr` button to add new attribute to the corresponding tag
-The tool will create a new attribute with `new_attr_N` as the attribute name.
-The attribute type is `TEXT` by default, which can be used to added text content to an annotation, such as comments or details.
-
-<p>
-<img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-new-etag-attr.png" width="500px">
-</p>
-
-You can also select `LIST` type and then define a value list for this attribute.
-By clicking the `ITEMS` input box, the tool will ask for the values as shown in the following figure.
-The value list **MUST** be seperated by the pipe symbol "|".
-Once your inputed the values, you can also specify the default value from the list.
-
-![spans attribute example](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-new-etag-attr-list.png)
-
-
-By clicking the minus symbol `-` button, you can delete an attribute or a tag.
-As shown in the following figure, the tool will ask for confirmation.
-
-<p>
-<img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-del-tag.png" width="500px">
-</p>
-
-For relation tag, the editing process is similar.
-But you can specify a different type of attribute for an relation tag, which is the `LINK` type.
-This type can be used for annotating relations between annotated entities.
-
-<p>
-<img src="https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-new-ltag-attrs.png" width="500px">
-</p>
-
-For example, as shown in the following figure, you can specify two entities have a relationship with the above schema.
-
-![spans attribute example](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/schema-se-new-ltag-attrs-sample.png)
-
-
-Once you finished editing schema, you can download it as a `.dtd` file for future use.
-Or you can use it directly in the annotation tab to test it.
 
 
 # References
