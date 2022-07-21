@@ -107,6 +107,13 @@ Here we present a simple sample schema file for the COVID-19 vaccine adverse eve
 ```
 # A sample YAML format schema
 name: COVID_VAX_AE
+
+meta:
+  sentencize_exceptions:
+    - Pos.
+    - Neg.
+    - Psb.
+
 etags:
 - name: AE
   attrs:
@@ -147,11 +154,12 @@ rtags:
     default_value: NA
 ```
 
-There are three parts defined in the schema:
+There are four parts defined in the schema:
 
 1. Task name: the name of this schema, which is used as the task identification
-2. Entity concepts: the entity concept to be tagged in this task, and the attribute of the concept that describes certain aspects
-3. Relation concepts: the relation concepts to be tagged, which link serveral entities tagged.
+2. Metadata of the annotation project: we can define metadata for a project. As shown in the example, you can customize the `sentencize_exceptions` for the sentencizer to add special cases in your annotation project.
+3. Entity concepts: the entity concept to be tagged in this task, and the attribute of the concept that describes certain aspects
+4. Relation concepts: the relation concepts to be tagged, which link serveral entities tagged.
 
 
 # DTD Format
