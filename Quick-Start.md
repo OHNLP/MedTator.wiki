@@ -14,7 +14,9 @@ After clicking the “Sample” button, a sample dataset will be loaded to demon
 
 ## Sample data
 
-In the MedTator repository, there is a `sample/` folder, which contains a minimal annotation task `MINIMAL_TASK` to demonstrate how to use MedTator to annotation. In this task, we only need to annotate the symptoms related to COVID-19 vaccination (e.g., headache, fever, pain, etc.) and there are only three text files, namely `doc_01.txt`, `doc_02.txt`, and `doc_03.txt`. 
+In the MedTator repository, there is a `sample/` folder, which contains a minimal annotation task `MINIMAL_TASK` to demonstrate how to use MedTator to annotation. In this task, we only need to annotate the symptoms related to COVID-19 vaccination (e.g., headache, fever, pain, etc.) and there are only three text files, namely `doc_01.txt`, `doc_02.txt`, and `doc_03.txt`. MedTator accepts `.txt` files for annotation, but it can be easier to use `.xml` files directly. 
+
+For the sample data, we have already converted the `.txt` files to `.xml`. But for your own project, you can use the Converter Tab to convert many `.txt` files to `.xml` files. For more information about how to prepare the `.xml` files, check [[Prepare Dataset]].
 
 ## Import schema and text files
 
