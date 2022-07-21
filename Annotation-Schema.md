@@ -100,9 +100,9 @@ Or you can use it directly in the annotation tab to test it.
 
 # YAML and JSON Format
 
-Thanks @glacierck and @varna9000 for their suggestions [#7](../issues/7), we added the YAML / JSON format for creating annotation schema. You can use the Schema Editor to create/edit schema and save the schema as a `.yaml` or `.json` file.
+Thanks @glacierck and @varna9000 for their suggestions [#7](../issues/7), we added the YAML / JSON format for creating annotation schema. You can use the Schema Editor to create/edit schema and save the schema as a `.yaml` file by default (the `.json` and `.dtd` are supported as well).
 
-Here we present a simple sample schema file for the COVID-19 vaccine adverse event annotation task, which is as same as the schema described in the DTD format.
+Here we present a simple sample schema file for the COVID-19 vaccine adverse event annotation task, which is as same as the schema described in the DTD format. However, as using the YAML format, the structure of the schema file is different than before. 
 
 ```
 # A sample YAML format schema
@@ -161,6 +161,84 @@ There are four parts defined in the schema:
 3. Entity concepts: the entity concept to be tagged in this task, and the attribute of the concept that describes certain aspects
 4. Relation concepts: the relation concepts to be tagged, which link serveral entities tagged.
 
+As the JSON format is very similar to the YAML format, the above schema can also be defined in the following JSON format (the comments can NOT be used in JSON). 
+You can use any YAML<->JSON converter to change the format.
+
+```
+{
+  "name": "COVID_VAX_AE",
+  "meta": {
+    "sentencize_exceptions": [
+      "Pos.",
+      "Neg.",
+      "Psb."
+    ]
+  },
+  "etags": [
+    {
+      "name": "AE",
+      "attrs": [
+        {
+          "name": "certainty",
+          "vtype": "list",
+          "values": [
+            "positive",
+            "negated",
+            "possible"
+          ],
+          "default_value": "positive"
+        },
+        {
+          "name": "comment",
+          "vtype": "text",
+          "default_value": "NA"
+        }
+      ]
+    },
+    {
+      "name": "SVRT",
+      "attrs": [
+        {
+          "name": "severity",
+          "vtype": "list",
+          "values": [
+            "mild",
+            "moderate",
+            "severe",
+            "NA"
+          ],
+          "default_value": "NA"
+        },
+        {
+          "name": "comment",
+          "vtype": "text",
+          "default_value": "NA"
+        }
+      ]
+    }
+  ],
+  "rtags": [
+    {
+      "name": "LK_AE_SVRT",
+      "attrs": [
+        {
+          "name": "LK_AE_SVRT",
+          "vtype": "idref"
+        },
+        {
+          "name": "link_SVRT",
+          "vtype": "idref"
+        },
+        {
+          "name": "comment",
+          "vtype": "text",
+          "default_value": "NA"
+        }
+      ]
+    }
+  ]
+}
+```
 
 # DTD Format
 
