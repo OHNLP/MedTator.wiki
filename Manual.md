@@ -158,12 +158,16 @@ MedTator supports two different display mode for showing the document in the tag
 
 ![display mode](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-display-mode.png)
 
-As shown in the above figure, you could select different display in the menu:
+As shown in the above figure, you can select different displays in the menu:
 
 1.	Document mode: In this mode, the content in the selected file will be displayed in its original format.
 2.	Sentence mode: MedTator splits the document into sentence by an open-source JavaScript library “compromise” and creates a mapping of the offsets of each sentence in the original document. The blank lines will be removed in this mode.
 
-While in the sentence mode, the annotations are still saved with their original spans. MedTator will calculate the offsets automatically when rendering the annotated tags and exporting the annotations.
+While in sentence mode, the annotations are still saved with their original spans. MedTator will calculate the offsets automatically when rendering the annotated tags and exporting the annotations.
+
+## Visualize text and tags
+
+MedTator supports presenting the text and tags in the document to provide better visualization, which can be used for publications or other purpose. 
 
 ## Save annotations
 
