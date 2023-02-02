@@ -146,11 +146,23 @@ For each type of attribute defined in the schema file, MedTator provides the fol
 
 ## Hint marks
 
-MedTator could show annotation hints based on the annotated tags. 
+MedTator could show annotation hints based on the annotated tags by highlighting tokens in dotted boxes. 
+To reduce workload, once some tokens are annotated as a tag, MedTator will search for the same tokens in the files and show the matched tokens in a dashed box as a “Hint”.
+The letter next to the dashed box represents the concept abbreviation, and the color represents the entity color.
 
-![annotation hints](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-hint-marks.png)
+![annotation hints](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-hint-marks-nausea.png)
 
-For example, when the “pain” is annotated as an `AE` tag. All the other “pain” appears in all documents which haven’t be annotated will be wrapped in a dotted box with a concept prefix “A”. And it’s the same for the annotated “mild” tag.
+For example, in the above annotation, the user annotated “Nausea” as a Symptom entity. 
+Then MedTator will highlight other “Nausea” in the file as hints (i.e., dashed boxes) and show an “S” with same blue color.
+Instead of highlighting and selecting the entity again, you can click the dashed box to annotate it.
+
+The hints are searched in ALL imported files. 
+So even if a token is not annotated in the current file, it can still be highlighted as a hint.
+For example, as shown in the blue rectangle, the “headache” is not annotated in the current file (doc_02), but it is still highlighted in dashed boxes as “headache” is annotated in other imported files (doc_01 and doc_03).
+
+If you want to hide hints, you can turn off this feature by selecting “No Hint” in the menu
+
+![annotation hints](https://raw.githubusercontent.com/wiki/OHNLP/MedTator/img/manual-hint-marks-turn-off.png)
 
 ## Document display mode
 
