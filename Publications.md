@@ -3,9 +3,9 @@ The full list of publications is as follows.
 
 ## Papers
 
-He H, Fu S, Wang L, Wen A, Liu S, Moon S, Miller K, Liu H. **Towards User-centered Corpus Development: Lessons Learnt from Designing and Developing MedTator**. AMIA 2022 Annual Symposium. Washington, D.C., Nov 5 - 9, 2022.
+He H, Fu S, Wang L, Wen A, Liu S, Moon S, Miller K, Liu H. **Towards User-centered Corpus Development: Lessons Learnt from Designing and Developing MedTator**. AMIA 2022 Annual Symposium. Washington, D.C., Nov 5 - 9, 2022. PMID: [37128369](https://pubmed.ncbi.nlm.nih.gov/37128369/)
 
-He H, Fu S, Wang L, Liu S, Wen A, Liu H. **MedTator: a serverless annotation tool for corpus development**. Bioinformatics, Volume 38, Issue 6, Pages 1776-1778. 15 March 2022. PMID: 34983060. doi: 10.1093/bioinformatics/btab880
+He H, Fu S, Wang L, Liu S, Wen A, Liu H. **MedTator: a serverless annotation tool for corpus development**. Bioinformatics, Volume 38, Issue 6, Pages 1776-1778. 15 March 2022. PMID: [34983060](https://pubmed.ncbi.nlm.nih.gov/34983060/). doi: [10.1093/bioinformatics/btab880](https://dx.doi.org/10.1093/bioinformatics/btab880)
 
 ## Podium and Poster Presentations
 
